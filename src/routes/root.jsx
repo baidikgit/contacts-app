@@ -64,7 +64,7 @@ export default function Root() {
       <CommandPalette />
       <div id="sidebar">
         <h1>Contact List</h1>
-        <div>
+        <div id="sidebar-actions">
           <Form id="search-form" role="search">
             <input
               id="q"
