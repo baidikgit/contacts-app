@@ -15,13 +15,25 @@ export async function getContacts(query) {
 
 export async function createContact() {
   let id = Math.random().toString(36).substring(2, 9);
-  let contact = { id, createdAt: Date.now() };
+  let contact = { id, createdAt: Date.now(), phones: [] };
 
   let contacts = await getContacts();
   contacts.unshift(contact);
 
   await set(contacts);
   return contact;
+}
+
+export async function importContacts(newContacts) {
+  let existing = await getContacts();
+  let withIds = newContacts.map((c) => ({
+    id: Math.random().toString(36).substring(2, 9),
+    createdAt: Date.now(),
+    phones: [],
+    ...c,
+  }));
+  await set([...withIds, ...existing]);
+  return withIds.length;
 }
 
 export async function getContact(id) {

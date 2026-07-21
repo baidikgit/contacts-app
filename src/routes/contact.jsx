@@ -48,6 +48,17 @@ export default function Contact() {
           </p>
         )}
 
+        {contact.phones?.length > 0 && (
+          <ul className="phone-list">
+            {contact.phones.map((p, i) => (
+              <li key={i}>
+                <span className="phone-label">{p.label}</span>
+                <a href={`tel:${p.number}`}>{p.number}</a>
+              </li>
+            ))}
+          </ul>
+        )}
+
         {contact.notes && <p>{contact.notes}</p>}
 
         <div>
